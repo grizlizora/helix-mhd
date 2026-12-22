@@ -1,0 +1,47 @@
+{
+  "benchmark": "multiproto_immune_gate_tokamark_v1",
+  "zero_overlap": true,
+  "zero_posthoc_offset": true,
+  "train_shot_range": [
+    11768,
+    12264
+  ],
+  "test_shot_range": [
+    12388,
+    12767
+  ],
+  "n_train": 104,
+  "n_test": 104,
+  "tau_self": 0.7193,
+  "tau_novel": 0.8597,
+  "gate_mean_latency_us": 10.59,
+  "baseline_precursor_prior": {
+    "roc_auc": 0.8412,
+    "pr_auc": 0.8905,
+    "tpr_at_fpr_5pct": 0.1429,
+    "fpr_at_tpr_90pct": 0.3235,
+    "f1_at_072": 0.0822,
+    "fpr_at_072": 0.0,
+    "median_lead_ms": 32.3
+  },
+  "baseline_precursor_calibrated": {
+    "roc_auc": 0.8517,
+    "pr_auc": 0.906,
+    "tpr_at_fpr_5pct": 0.1857,
+    "fpr_at_tpr_90pct": 0.2353,
+    "f1_at_072": 0.3448,
+    "fpr_at_072": 0.0588,
+    "median_lead_ms": 44.4
+  },
+  "multiproto_immune_gate": {
+    "roc_auc": 0.4779,
+    "pr_auc": 0.6981,
+    "tpr_at_fpr_5pct": 0.0286,
+    "fpr_at_tpr_90pct": 1.0,
+    "f1_at_072": 0.0,
+    "fpr_at_072": 0.0,
+    "median_lead_ms": 0.0
+  },
+  "promoted_to_production": false,
+  "wall_time_s": 0.08
+}

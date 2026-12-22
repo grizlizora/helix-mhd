@@ -1,0 +1,22 @@
+{
+  "benchmark": "domain_shift_bar_sar",
+  "sources": [
+    "calibrated_params.json",
+    "tokamark_v1_zero_shot.json",
+    "hbtep_lomo_cpu.json"
+  ],
+  "mast_early_vs_blind": {
+    "delta_g": 0.0,
+    "bar_overlap": 0.9968
+  },
+  "mast_vs_hbtep_cross_tokamak": {
+    "delta_g": -0.0825,
+    "bar_overlap": 0.5243
+  },
+  "sar_nnpnu_hajek": {
+    "e_clip_opt": 0.02,
+    "hajek_risk": 0.1466,
+    "ess": 219.28,
+    "gamma_ess": 0.9967
+  }
+}

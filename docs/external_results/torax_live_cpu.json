@@ -1,0 +1,35 @@
+{
+  "benchmark": "torax_live_cpu",
+  "backend_mode": "torax_live",
+  "torax_version": "2.0.0",
+  "wall_time_s": 17.36,
+  "radiation_collapse": {
+    "scenario": "iterhybrid_radiation_collapse (mavrin_fit W-collapse)",
+    "sim_error": "SimError.LOW_TEMPERATURE_COLLAPSE",
+    "n_steps": 39,
+    "t_end_s": 1.195,
+    "te_core_initial_kev": 14.704,
+    "te_core_final_kev": 6.932,
+    "p_rad_initial_mw": 147.54,
+    "max_p_rad_mw": 507.75,
+    "helix_warning_time_s": 0.0,
+    "helix_spi_time_s": 0.0,
+    "pid_spi_time_s": 0.0,
+    "warning_lead_before_end_ms": 1195.0
+  },
+  "healthy_negative_control": {
+    "scenario": "iterhybrid_predictor_corrector (healthy ITER H-mode)",
+    "sim_error": "SimError.NO_ERROR",
+    "n_steps": 51,
+    "t_end_s": 5.0,
+    "te_core_initial_kev": 14.704,
+    "te_core_final_kev": 34.1135,
+    "p_rad_initial_mw": 0.0,
+    "max_p_rad_mw": 0.0,
+    "helix_warning_time_s": null,
+    "helix_spi_time_s": null,
+    "pid_spi_time_s": null,
+    "warning_lead_before_end_ms": 0.0
+  },
+  "false_alarm_on_healthy_control": false
+}

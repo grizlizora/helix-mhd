@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use HELIX-MHD in research or plasma control engineering, please cite this software."
+type: software
+title: "HELIX-MHD: Deterministic Hybrid Fusion Plasma MHD Control Core and Real-Time Safety Shield"
+version: "0.1.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/grizlizora/helix-mhd"
+url: "https://github.com/grizlizora/helix-mhd"
+authors:
+  - name: "Roman (grizlizora)"
+  - name: "HELIX-MHD Contributors"
+abstract: >-
+  HELIX-MHD is an open-source, deterministic real-time fusion plasma control and
+  disruption-avoidance core written in Python (numpy-only runtime) with a zero-panic
+  Rust C ABI hot-path (cdylib/staticlib and C99/C++17 header). It combines 10 modular
+  physics and control primitives (6D UKF-Joseph + Sheaf quorum, 3x3 SSI-DMD EP2/EP3,
+  scale-free HF/1D disruption precursor manifold, fog- and reflection-resilient 2D IR
+  camera PDE + DP-TBD detector, online coil-delay MMAE, Oustaloup fractional wall lag,
+  Inline-ECE island localization, burning-plasma observer, and conformal HJ-CBVF-ACI
+  safety shield) running in ~50 us per step on CPU with zero neural networks.
+keywords:
+  - fusion-energy
+  - tokamak
+  - plasma-control
+  - magnetohydrodynamics
+  - disruption-prediction
+  - control-barrier-functions
+  - rust-ffi
+  - marte2
+  - real-time-control
+  - scientific-computing

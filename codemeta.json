@@ -1,0 +1,54 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "HELIX-MHD",
+  "version": "0.1.0",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "description": "Deterministic hybrid fusion plasma MHD control core, ~50 us CPU zero-panic Rust C ABI safety shield, scale-free disruption precursor manifold, 2D IR camera PDE detector, and headless MARTe2/MCP protocols.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/grizlizora/helix-mhd",
+  "url": "https://github.com/grizlizora/helix-mhd",
+  "issueTracker": "https://github.com/grizlizora/helix-mhd/issues",
+  "programmingLanguage": [
+    "Python",
+    "Rust",
+    "C"
+  ],
+  "operatingSystem": [
+    "macOS",
+    "Linux",
+    "Windows"
+  ],
+  "runtimePlatform": [
+    "Python >= 3.11",
+    "Rust C ABI (cdylib/staticlib)"
+  ],
+  "softwareRequirements": [
+    "numpy>=1.26"
+  ],
+  "applicationCategory": "Scientific Computing / Fusion Plasma Control",
+  "keywords": [
+    "fusion-energy",
+    "tokamak",
+    "plasma-control",
+    "magnetohydrodynamics",
+    "disruption-prediction",
+    "control-barrier-functions",
+    "rust-ffi",
+    "marte2",
+    "real-time-control",
+    "scientific-computing"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Roman",
+      "identifier": "https://github.com/grizlizora"
+    },
+    {
+      "@type": "Organization",
+      "name": "HELIX-MHD Contributors"
+    }
+  ]
+}

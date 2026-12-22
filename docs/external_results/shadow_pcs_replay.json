@@ -1,0 +1,19 @@
+{
+  "benchmark": "shadow_pcs_replay",
+  "protocol": "UDP HMH2 (136 B -> 81 B, IEEE 1588 PTP + CRC32, echo_ptp=True)",
+  "frames_sent": 240,
+  "packets_ok": 241,
+  "dropped_frames": 0,
+  "ptp_echo_matches": 240,
+  "missed_1ms_deadlines": 0,
+  "mean_rtt_us": 128.51,
+  "p99_rtt_us": 307.59,
+  "max_proc_us": 262.92,
+  "fault_injection": {
+    "crc_errors": 1,
+    "non_finite_rejects": 1,
+    "ptp_backward_jumps": 1,
+    "fault_injection_isolated": true
+  },
+  "passed_all_gates": true
+}

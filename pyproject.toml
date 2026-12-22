@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "helix-mhd"
+version = "0.1.0"
+description = "Non-dogmatic hybrid fusion plasma MHD control core, safety shield, benchmarks, and headless PCS/MCP protocols"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.5",
+]
+io = [
+    "pyarrow>=15.0",
+    "h5py>=3.10",
+]
+gym = [
+    "gymnasium>=0.29",
+]
+
+[project.scripts]
+helix-mhd = "helix_mhd.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helix_mhd"]
+artifacts = ["src/helix_mhd/_native/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

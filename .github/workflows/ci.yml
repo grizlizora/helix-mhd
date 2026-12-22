@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test & build Rust C ABI kernel + verify C99/C++17 header
+        run: |
+          cd rust_kernel
+          cargo test --verbose
+          cargo build --release
+          cc -fsyntax-only -std=c99 -Wall -Wextra -x c include/helix_mhd_kernel.h
+          c++ -fsyntax-only -std=c++17 -Wall -Wextra -x c++ include/helix_mhd_kernel.h
+          cd ..
+          cp rust_kernel/target/release/libhelix_mhd_kernel.* src/helix_mhd/_native/
+
+      - name: Install Python package with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest, mypy, ruff & helix-mhd doctor
+        run: |
+          pytest -q
+          mypy src
+          ruff check src tests benchmarks scripts
+          helix-mhd doctor
+
+      - name: Machine-verify SMT-LIB2 formal invariants with Z3
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update && sudo apt-get install -y z3
+          out=$(z3 formal/helix_mhd_invariants.smt2)
+          echo "$out"
+          test "$(echo "$out" | grep -c '^unsat$')" -eq 6
+
+      - name: Validate codemeta.json & relative Markdown links
+        run: |
+          python -c '
+          import json, re
+          from pathlib import Path
+          cm = json.loads(Path("codemeta.json").read_text("utf-8"))
+          assert cm["@type"] == "SoftwareSourceCode"
+          md_files = [Path("README.md"), Path("VERIFY.md"), Path("llms.txt")] + sorted(Path("docs").glob("*.md"))
+          broken = []
+          for f in md_files:
+              for m in re.finditer(r"\]\(([^)]+)\)", f.read_text("utf-8")):
+                  t = m.group(1).split("#")[0].strip()
+                  if t and not t.startswith(("http://", "https://", "mailto:")) and not (f.parent / t).resolve().exists():
+                      broken.append((str(f), t))
+          assert not broken, f"Broken links: {broken}"
+          print(f"Metadata & {len(md_files)} Markdown files OK")
+          '

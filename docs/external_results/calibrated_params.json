@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.0",
+  "model_version": "v0.3.0_precursor_manifold_hf1d",
+  "dataset_id": "UKAEA-IBM-STFC/tokamark-v1",
+  "dataset_revision": "5de1dd5c72266b190f9e170cb8453c1b46386863",
+  "license": "CC BY 4.0",
+  "zero_overlap": true,
+  "zero_posthoc_offset": true,
+  "train_batches": [
+    "batch_00000.tar",
+    "batch_00001.tar"
+  ],
+  "test_batches": [
+    "batch_00002.tar",
+    "batch_00003.tar"
+  ],
+  "train_shot_range": [
+    11768,
+    12264
+  ],
+  "test_shot_range": [
+    12388,
+    12767
+  ],
+  "n_train": 104,
+  "n_train_dis": 79,
+  "n_train_non_dis": 25,
+  "n_test": 104,
+  "n_test_dis": 70,
+  "n_test_non_dis": 34,
+  "selected_l2_lambda": 0.8,
+  "train_oof_cv_auc": 0.8775,
+  "reliability_weights": {
+    "tokamark_v1": 1.0,
+    "freegsnke_live": 0.85,
+    "torax_live": 0.85,
+    "peer_reviewed_priors": 0.65,
+    "cmod_catalogs": 0.6,
+    "internal_proxies": 0.25
+  },
+  "prior_bounds": {
+    "w_bphys": [
+      0.0,
+      4.0
+    ],
+    "w_mirnov_hf": [
+      0.0,
+      4.0
+    ],
+    "w_mirnov_ac": [
+      0.0,
+      4.0
+    ],
+    "w_sxr_col": [
+      0.0,
+      4.0
+    ],
+    "w_sxr_hf": [
+      0.0,
+      4.0
+    ],
+    "w_te_drop": [
+      0.0,
+      4.0
+    ],
+    "w_te_hollow": [
+      0.0,
+      4.0
+    ],
+    "w_dvloop": [
+      0.0,
+      4.0
+    ],
+    "w_dbetan": [
+      0.0,
+      4.0
+    ],
+    "w_dzdt": [
+      0.0,
+      4.0
+    ],
+    "w_n1": [
+      0.0,
+      4.0
+    ],
+    "w_prad_rel": [
+      0.0,
+      4.0
+    ],
+    "w_svn": [
+      0.0,
+      4.0
+    ],
+    "w_chif": [
+      0.0,
+      4.0
+    ],
+    "w_pe_csd": [
+      0.0,
+      4.0
+    ],
+    "w_allo": [
+      0.0,
+      4.0
+    ],
+    "tau_ema_s": [
+      0.003,
+      0.08
+    ]
+  },
+  "before_params": {
+    "w_bphys": 1.0,
+    "w_mirnov_hf": 0.85,
+    "w_mirnov_ac": 0.55,
+    "w_sxr_col": 0.14,
+    "w_sxr_hf": 0.0,
+    "w_te_drop": 0.14,
+    "w_te_hollow": 0.04,
+    "w_dvloop": 0.06,
+    "w_dbetan": 0.04,
+    "w_dzdt": 0.0,
+    "w_n1": 0.0,
+    "w_prad_rel": 0.04,
+    "w_svn": 0.05,
+    "w_chif": 0.04,
+    "w_pe_csd": 0.0,
+    "w_allo": 0.04,
+    "tau_ema_s": 0.014,
+    "alarm_thr": 0.72
+  },
+  "after_params": {
+    "w_bphys": 1.0,
+    "w_mirnov_hf": 1.0099999999999998,
+    "w_mirnov_ac": 0.55,
+    "w_sxr_col": 0.15999999999999998,
+    "w_sxr_hf": 0.0,
+    "w_te_drop": 0.46,
+    "w_te_hollow": 0.0,
+    "w_dvloop": 0.0,
+    "w_dbetan": 0.0,
+    "w_dzdt": 0.0,
+    "w_n1": 0.08,
+    "w_prad_rel": 0.0,
+    "w_svn": 0.0,
+    "w_chif": 0.04,
+    "w_pe_csd": 0.0,
+    "w_allo": 0.0,
+    "tau_ema_s": 0.00454,
+    "alarm_thr": 0.72
+  },
+  "promoted": true,
+  "sha256": "b692ac27c0617bb35643f962b5daa4865567a8f1ac2dd630eeeb6489c737010e",
+  "blind_test_v010_baseline": {
+    "roc_auc": 0.4599,
+    "pr_auc": 0.7128,
+    "tpr_at_fpr_5pct": 0.1143,
+    "fpr_at_tpr_90pct": 0.9706,
+    "median_lead_ms": 236.0,
+    "p25_lead_ms": 233.6,
+    "f1_at_072": 0.2222,
+    "fpr_at_072": 0.0588
+  },
+  "blind_test_before": {
+    "roc_auc": 0.8412,
+    "pr_auc": 0.8905,
+    "tpr_at_fpr_5pct": 0.1429,
+    "fpr_at_tpr_90pct": 0.3235,
+    "median_lead_ms": 32.3,
+    "p25_lead_ms": 31.25,
+    "f1_at_072": 0.0822,
+    "fpr_at_072": 0.0
+  },
+  "blind_test_after": {
+    "roc_auc": 0.8517,
+    "pr_auc": 0.906,
+    "tpr_at_fpr_5pct": 0.1857,
+    "fpr_at_tpr_90pct": 0.2353,
+    "median_lead_ms": 44.4,
+    "p25_lead_ms": 26.2,
+    "f1_at_072": 0.3448,
+    "fpr_at_072": 0.0588
+  },
+  "blind_test_pid": {
+    "roc_auc": 0.5861,
+    "pr_auc": 0.7881,
+    "tpr_at_fpr_5pct": 0.1286,
+    "fpr_at_tpr_90pct": 1.0,
+    "median_lead_ms": 244.4,
+    "p25_lead_ms": 233.6,
+    "f1_at_072": 0.225,
+    "fpr_at_072": 0.0294
+  },
+  "blind_test_mpc": {
+    "roc_auc": 0.5861,
+    "pr_auc": 0.7881,
+    "tpr_at_fpr_5pct": 0.1286,
+    "fpr_at_tpr_90pct": 1.0,
+    "median_lead_ms": 244.4,
+    "p25_lead_ms": 233.6,
+    "f1_at_072": 0.225,
+    "fpr_at_072": 0.0294
+  },
+  "canary_auc": 0.495,
+  "wall_time_s": 538.79
+}
