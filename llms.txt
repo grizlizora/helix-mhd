@@ -1,0 +1,49 @@
+# HELIX-MHD
+
+> `HELIX-MHD` (v0.1.0, MIT License) is an open-source, deterministic real-time fusion plasma control and disruption-avoidance engine written in Python 3.11+ (`numpy>=1.26` only) with a zero-panic Rust C ABI hot-path (`cdylib` + `staticlib`, official C99/C++17 header `rust_kernel/include/helix_mhd_kernel.h`). It filters noisy tokamak diagnostics, estimates unknown coil delays and Vertical Displacement Event (VDE) growth rates online, monitors scale-free disruption precursors and 2D IR cameras without neural networks, and enforces conformal safety barriers in ~50 us on a single CPU core.
+
+## Key Verified Metrics (CPU, Zero Neural Networks, Zero Data Leakage)
+
+- **Real-time control loop (`uv run helix-mhd doctor`, macOS ARM64 CPU):** `48.5–50.3 us` mean / `58.3–62.8 us` P99 (sub-1000 us PCS budget), `100%` survival on `stress_5loops`, `max_abs_z_m = 0.0291 m`, `max_w21_m = 0.0163 m`, `mean_power_mw = 25.716 MW` (`-18.1%` vs PID `31.392 MW`).
+- **Real experimental MAST disruption benchmark (`UKAEA-IBM-STFC/tokamark-v1`, CC BY 4.0, 208 real shots, unified strict ZOH `<= t_cut`, `zero_overlap=true`, `zero_posthoc_offset=true`):**
+  - 100% blind future split (`shots 12388–12767`, `n=104`, `70` disruptive / `34` non-disruptive, `canary_auc = 0.4950`): **Calibrated** `ROC-AUC = 0.8517`, `PR-AUC = 0.9060`, `FPR@90%TPR = 23.53%`, `FPR@0.72 = 5.88%`, `TPR@5%FPR = 18.57%`, `median_lead = 44.4 ms` (`sha256: b692ac27...`); **Zero-Shot Prior** `ROC-AUC = 0.8412`, `FPR@0.72 = 0.0%` — vs fair `PID/LinearMPC` `0.5861`.
+  - Early campaigns (`shots 11768–12264`, `n=104`, `79/25`, `canary = 0.4958`): **Zero-Shot Prior** `ROC-AUC = 0.8699`, `PR-AUC = 0.9558`, `TPR@5%FPR = 55.70%`, `FPR@90%TPR = 44.0%` — vs `PID/LinearMPC` `0.6137 / 35.44%`.
+  - `PrecursorManifold.step()` latency: `~19–21 us` on CPU.
+- **Live 2D free-boundary `FreeGSNKE 4.0` (`MAST-U` 65×129 GS, `109.2 s^-1` VDE, zero plant leakage):** `100%` survival across unknown delays `{2,3,4}`, `worst_case_abs_z_m = 0.04223 m` (`-24.6%` vs PID `0.05600 m`), `one_step_rmse_m = 0.00517 m`.
+- **Live 1D JAX `TORAX 2.0` (`ITER` W-collapse + healthy H-mode control):** W-collapse (`507.75 MW`) flagged at `0.0 s` (`1195.0 ms` lead); healthy ITER H-mode negative control `false_alarm_on_healthy_control = false`.
+- **2D IR/fast-camera PDE detector (`CameraPdeDetector`, Rust C ABI):** `72.9–81.5 us` on `64×64` CPU (`< 1e-12` FP64 NumPy parity), fog-invariant (`tau_win in [0.2, 0.7]`), optional Wien 2-color pyrometry, 3D specular wall reflection rejection (`|dphi| < 0.22 rad`), 12-direction cone DP-TBD (`SNR = 1.8`, `95–100%` hit rate), `0%` false alarms on glare/ELM/dead pixels.
+- **Cross-tokamak LOMO (`Columbia HBT-EP`, `10.6084/m9.figshare.30020116`, 12 real NetCDF4 shots, zero training):** `4.75 s` CPU stream, `mean_step_us = 20.75 us`, `shots_crossing_072 = 0`.
+- **Shadow-Mode PCS `UDP HMH2` replay (IEEE 1588 PTP + CRC32, loopback):** `240` valid frames + 3 live fault injections (bad CRC, `NaN`, backward PTP jump): `0` dropped frames, `240/240` PTP echo matches, `0` missed 1 ms deadlines, `mean_rtt_us = 128.51 us`, `p99_rtt_us = 307.59 us`, `fault_injection_isolated = true`.
+- **Verification suite:** `58 passed` (`pytest`), `0` `mypy --strict` errors (`72` files, incl. `core/hybrid_precursor_guards.py`, `layer0/camera_hybrid_guards.py`, `core/regime_gate_np.py`), `0` `ruff` errors, `5` Rust `cargo test` passed (incl. `numeric_guards.rs`), `10 x unsat` Z3 `QF_NRA` formal invariants (`formal/helix_mhd_invariants.smt2` + `formal/helix_mhd_hybrid_invariants.smt2` with anti-vacuity), strict line limits (`src <= 135L`, `tests <= 150L`, `rust <= 140L`, `scripts <= 135L`, `formal <= 140L`).
+
+## Core Documentation
+
+- [README.md](README.md): Overview, 30-second quickstart, architecture, results, limitations, and references.
+- [docs/FAQ.md](docs/FAQ.md): Concise answers to common questions on performance, comparisons, installation, and limits.
+- [VERIFY.md](VERIFY.md): Exact reproducible commands and pass/fail verification gates.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full 1:1 baseline comparison, 10-puzzle ablation, and external benchmark tables.
+- [docs/EXTERNAL_VALIDATION.md](docs/EXTERNAL_VALIDATION.md): Reproducible isolated-venv guides for MAST, HBT-EP, FreeGSNKE, TORAX, C-Mod, and UDP HMH2 replay.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): SDK, MCP JSON-RPC 2.0, MARTe2 UDP (`HMHD`/`HMH2`), C99/C++17 header, WebSocket, IMAS/IDS, MDSplus, and Gymnasium guides.
+- [rust_kernel/include/helix_mhd_kernel.h](rust_kernel/include/helix_mhd_kernel.h): Official C99/C++17 header for `libhelix_mhd_kernel` (`cdylib` + `staticlib`).
+- [formal/helix_mhd_invariants.smt2](formal/helix_mhd_invariants.smt2) and [formal/helix_mhd_hybrid_invariants.smt2](formal/helix_mhd_hybrid_invariants.smt2): Machine-verified Z3 `QF_NRA` SMT-LIB2 safety and math proofs (`6 + 4 = 10 x unsat`, T1–T10 + negative-mutant anti-vacuity).
+- [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json): Machine-readable citation and Schema.org metadata.
+
+## Machine-Readable Benchmark Artifacts (JSON)
+
+- [docs/external_results/calibrated_params.json](docs/external_results/calibrated_params.json): Blind temporal MAST `TokaMark-v1` calibration checkpoint (SHA-256 verified, `zero_overlap=true`).
+- [docs/external_results/tokamark_v1_zero_shot.json](docs/external_results/tokamark_v1_zero_shot.json): Zero-shot early MAST `TokaMark-v1` results.
+- [docs/external_results/hbtep_lomo_cpu.json](docs/external_results/hbtep_lomo_cpu.json): Columbia HBT-EP cross-tokamak LOMO streaming results.
+- [docs/external_results/shadow_pcs_replay.json](docs/external_results/shadow_pcs_replay.json): Loopback `UDP HMH2` shadow-mode PCS replay and fault-injection results.
+- [docs/external_results/freegsnke_live_cpu.json](docs/external_results/freegsnke_live_cpu.json): Live 2D `FreeGSNKE 4.0` closed-loop MAST-U VDE results.
+- [docs/external_results/torax_live_cpu.json](docs/external_results/torax_live_cpu.json): Live 1D JAX `TORAX 2.0` W-collapse and healthy ITER H-mode control results.
+- [docs/external_results/domain_shift_bar.json](docs/external_results/domain_shift_bar.json): Offline Bennett Acceptance Ratio (`BAR`) domain-shift overlap (`MAST early vs blind = 0.9968`, `MAST vs HBT-EP = 0.5243`) and `SAR-nnPNU` Hájek risk/ESS diagnostic.
+- [benchmarks/results/multiproto_mast_eval.json](benchmarks/results/multiproto_mast_eval.json): Zero-leakage offline `TokaMark-v1` benchmark of `MultiProtoImmuneGate` (`core/regime_gate_np.py`, `~11 us/step`, `promoted_to_production = false`).
+- [benchmarks/results/hybrid_mast_eval.json](benchmarks/results/hybrid_mast_eval.json): Zero-leakage offline `TokaMark-v1` benchmark of ELM/Collapse Triad + Anti-Latch CUSUM (`core/hybrid_precursor_guards.py`, `train_selected_w_hybrid = 0.0`, `promoted_to_production = false`).
+
+## Honest Scope Boundaries
+
+- **MAST Disruption Predictor:** Leaves a `~7–12%` AUC gap vs datacenter GPU models trained on 10,000+ shots with full 1D Thomson/MSE/bolometry tomography; blind `TPR@5%FPR` (`18.57%`) reflects 2 high-MHD non-disruptive shots (`n_non_dis = 34`).
+- **2D IR Camera PDE:** Leaves a `~4–6%` residual optical gap under severe window fogging (`tau_win < 0.20`), pure DC ramps without AC modulation, out-of-FOV reflection sources, or elastic bounces `> 60 deg` at `SNR < 1.3`.
+- **Real C-Mod W-UFO Valve Deadline:** On 122 real Alcator C-Mod UFO disruptions (`cmod_ufo.csv`), `0.0%` have `time_to_tq >= 10 ms` (median `6.123 ms`; vetted `3.181 ms`), meaning mechanical valves with `>= 6–10 ms` latency cannot intercept the fastest real UFOs alone.
+- **Hardware PCS Stand:** `HBT-EP` shots are short `~10 ms` tearing/sawtooth experiments, and `UDP HMH2` replay ran on local loopback rather than a live `PREEMPT_RT` MARTe2 / FPGA hardware stand with physical coils and gyrotrons.
+- **Offline Physics:** `HELIX-MHD` is a real-time control and precursor-detection engine, not a 3D gyrokinetic/MHD simulator or reactor design suite.

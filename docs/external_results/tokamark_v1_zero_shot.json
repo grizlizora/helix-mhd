@@ -1,0 +1,41 @@
+{
+  "benchmark": "tokamark_v1_zero_shot",
+  "model_version": "v0.3.0_precursor_manifold_hf1d",
+  "dataset_id": "UKAEA-IBM-STFC/tokamark-v1",
+  "dataset_revision": "5de1dd5c72266b190f9e170cb8453c1b46386863",
+  "license": "CC BY 4.0",
+  "zero_posthoc_offset": true,
+  "pre_quench_guard_ms": 10.0,
+  "active_plasma_domain": "flattop-start |Ip|>=80% Ip_max, active |Ip|>=50% Ip_max, t<=t_term-10ms",
+  "cq_label_criterion": "(min_dIp/dt<-85MA/s & d10>40%) OR (min_dIp/dt<-20MA/s & d10>30% & f_gw>0.90)",
+  "saddle_channel_handling": "spatial non-axisymmetric std_c(V_c - mean_c(V_c)) over finite channels",
+  "n_shots": 104,
+  "n_disruptive": 79,
+  "n_non_disruptive": 25,
+  "wall_time_s": 226.87,
+  "HELIX-MHD": {
+    "roc_auc": 0.8699,
+    "pr_auc": 0.9558,
+    "tpr_at_fpr_5pct": 0.557,
+    "fpr_at_tpr_90pct": 0.44,
+    "median_lead_ms": 14.4,
+    "p25_lead_ms": 13.3
+  },
+  "PID": {
+    "roc_auc": 0.6137,
+    "pr_auc": 0.8443,
+    "tpr_at_fpr_5pct": 0.3544,
+    "fpr_at_tpr_90pct": 1.0,
+    "median_lead_ms": 119.6,
+    "p25_lead_ms": 76.5
+  },
+  "LinearMPC": {
+    "roc_auc": 0.6137,
+    "pr_auc": 0.8443,
+    "tpr_at_fpr_5pct": 0.3544,
+    "fpr_at_tpr_90pct": 1.0,
+    "median_lead_ms": 119.6,
+    "p25_lead_ms": 76.5
+  },
+  "label_shuffle_canary_auc": 0.4958
+}

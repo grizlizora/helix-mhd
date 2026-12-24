@@ -1,0 +1,72 @@
+{
+  "benchmark": "freegsnke_live_cpu",
+  "backend_mode": "freegsnke_live",
+  "solver_mode": "linear_only_2d_gs",
+  "freegsnke_version": "4.0.0",
+  "machine": "MAST-U (65x129 2D GS)",
+  "n_active": 12,
+  "n_passive_selected": 24,
+  "total_vessel_structures": 138,
+  "linearized_vde_growth_rate_s_inv": 109.208,
+  "dt_s": 0.0005,
+  "plant_leakage": false,
+  "wall_time_s": 48.49,
+  "controllers": {
+    "HELIX-MHD": {
+      "survival_rate": 1.0,
+      "worst_case_abs_z_m": 0.04223,
+      "one_step_rmse_m": 0.00517,
+      "episodes": [
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 2,
+          "worst_case_abs_z_m": 0.04223,
+          "one_step_rmse_m": 0.0056
+        },
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 3,
+          "worst_case_abs_z_m": 0.0289,
+          "one_step_rmse_m": 0.00473
+        },
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 4,
+          "worst_case_abs_z_m": 0.04104,
+          "one_step_rmse_m": 0.00518
+        }
+      ]
+    },
+    "PID": {
+      "survival_rate": 1.0,
+      "worst_case_abs_z_m": 0.056,
+      "one_step_rmse_m": 0.00425,
+      "episodes": [
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 2,
+          "worst_case_abs_z_m": 0.056,
+          "one_step_rmse_m": 0.00458
+        },
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 3,
+          "worst_case_abs_z_m": 0.02256,
+          "one_step_rmse_m": 0.00424
+        },
+        {
+          "survived": true,
+          "steps_survived": 80,
+          "delay_steps": 4,
+          "worst_case_abs_z_m": 0.04211,
+          "one_step_rmse_m": 0.00394
+        }
+      ]
+    }
+  }
+}
